@@ -4821,7 +4821,8 @@ public class ClientModeImpl extends StateMachine implements ClientMode {
             mWifiMetrics.logStaEvent(mInterfaceName, StaEvent.TYPE_MAC_CHANGE, config);
             return SetMacAddressStatus.SUCCESS;
         } else {
-            Log.e(getTag(), "Failed to set MAC address to " + "'" + factoryMac.toString() + "'");
+            // DiamaneOS: no hardware identifier in the log.
+            Log.e(getTag(), "Failed to set MAC address to the factory MAC address");
             return SetMacAddressStatus.FAILED_TO_SET_MAC_ADDRESS;
         }
     }
@@ -8651,11 +8652,12 @@ public class ClientModeImpl extends StateMachine implements ClientMode {
             mSettingsConfigStore.put(isPrimary()
                             ? WIFI_STA_FACTORY_MAC_ADDRESS : SECONDARY_WIFI_STA_FACTORY_MAC_ADDRESS,
                     factoryMacAddress.toString());
+            // DiamaneOS: no hardware identifier in the log. The address stays
+            // available to callers with NETWORK_SETTINGS and in dumpsys wifi.
             Log.i(TAG, (isPrimary() ? "Primary" : "Secondary")
-                    + " factory MAC address stored in config store: " + factoryMacAddress);
+                    + " factory MAC address stored in config store");
         }
-        Log.i(TAG, (isPrimary() ? "Primary" : "Secondary")
-                + " factory MAC address retrieved: " + factoryMacAddress);
+        Log.i(TAG, (isPrimary() ? "Primary" : "Secondary") + " factory MAC address retrieved");
         return factoryMacAddress;
     }
 
